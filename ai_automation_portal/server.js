@@ -7,6 +7,12 @@ const PORT = process.env.PORT || 4600;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const GENERATED_SITES_DIR = path.join(__dirname, 'generated_websites');
 
+// Dedicated Hostinger VPS IP & Vercel Domain Configuration
+const HOSTINGER_VPS_IP = '194.164.148.104';
+const HOSTINGER_VPS_SSH = 'root@194.164.148.104';
+const VERCEL_BASE_DOMAIN = 'vimsenterprise.com';
+const VERCEL_DNS_URL = 'https://vercel.com/vimss-projects/~/domains/vimsenterprise.com';
+
 try {
   fs.mkdirSync(GENERATED_SITES_DIR, { recursive: true });
 } catch (e) {}
@@ -231,7 +237,7 @@ const WEBSITE_MISTAKE_PROFILES = [
 ];
 
 function buildPositiveEmailPitch(lead) {
-  const liveUrl = lead.deployedLiveUrl || `http://localhost:${PORT}/hosted/${lead.slug}`;
+  const liveUrl = lead.deployedLiveUrl || `https://${lead.shortSubdomain || lead.slug}.${VERCEL_BASE_DOMAIN}`;
   if (lead.hasWebsite) {
     return {
       subject: `Upgrading ${lead.businessName}'s Digital Presence — Custom 2026 Website Preview Ready`,
@@ -286,6 +292,9 @@ function appendUniqueBusinessesToRegion(regionCode, count = 18, requiredStatus =
     const yearsRunning = `${yearsNum} Yrs Established (Since ${sinceYear})`;
 
     const slug = `${prefix}${cityShort}${seq}`.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 22);
+    const shortBase = prefix.split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+    const shortSubdomain = `${shortBase}${seq}`;
+    const liveSubdomainUrl = `https://${shortSubdomain}.${VERCEL_BASE_DOMAIN}`;
     const oldWebsiteUrl = mistakeProfile.hasWebsite
       ? (isTN ? `http://www.${slug}.com` : `http://www.${slug}corp.com`)
       : 'No Active Official Website';
@@ -304,6 +313,12 @@ function appendUniqueBusinessesToRegion(regionCode, count = 18, requiredStatus =
     const record = {
       id,
       slug,
+      shortSubdomain,
+      dnsType: 'A',
+      dnsValue: HOSTINGER_VPS_IP,
+      dnsTtl: 60,
+      vercelDnsUrl: VERCEL_DNS_URL,
+      vpsSsh: HOSTINGER_VPS_SSH,
       region: regionCode,
       regionLabel: isTN ? 'Tamil Nadu' : 'United States',
       tier: arch.tier,
@@ -322,13 +337,14 @@ function appendUniqueBusinessesToRegion(regionCode, count = 18, requiredStatus =
       phone,
       themeVariant: 0,
       customInstruction: '',
-      deployCodeCommand: `git init && git add -A && git commit -m "Deploy 2026 website for ${businessName}" && git push --force origin main`,
+      deployCodeCommand: `Vercel DNS (${VERCEL_BASE_DOMAIN}): Name="${shortSubdomain}" | Type="A" | Value="${HOSTINGER_VPS_IP}" | TTL=60  -->  Deploy to ssh ${HOSTINGER_VPS_SSH}`,
       websiteDeveloped: false,
       pipelineSteps: [],
       localRepoPath: null,
       gitStatus: 'not_initialized',
       gitCommitHash: null,
-      deployedLiveUrl: `http://localhost:${PORT}/hosted/${slug}`,
+      deployedLiveUrl: liveSubdomainUrl,
+      localPreviewUrl: `http://localhost:${PORT}/hosted/${slug}`,
       emailPitch: null,
       approvedOk: false,
       emailStatus: 'not_sent',
@@ -598,7 +614,9 @@ function writeWebsiteAndStageGitRepo(lead) {
 
       const prof = detectIndustryProfile(lead);
       lead.localRepoPath = repoDir;
-      lead.deployedLiveUrl = `http://localhost:${PORT}/hosted/${lead.slug}`;
+      lead.deployedLiveUrl = `https://${lead.shortSubdomain}.${VERCEL_BASE_DOMAIN}`;
+      lead.localPreviewUrl = `http://localhost:${PORT}/hosted/${lead.slug}`;
+      lead.deployCodeCommand = `Vercel DNS (${VERCEL_BASE_DOMAIN}): Name="${lead.shortSubdomain}" | Type="A" | Value="${HOSTINGER_VPS_IP}" | TTL=60  -->  Deploy to ssh ${HOSTINGER_VPS_SSH}`;
       lead.emailPitch = buildPositiveEmailPitch(lead);
       lead.pipelineSteps = [
         {
@@ -621,16 +639,16 @@ function writeWebsiteAndStageGitRepo(lead) {
         },
         {
           step: 4,
-          title: 'Git Push, Hosting & Live Deployment',
-          detail: `Hosted at ${lead.deployedLiveUrl} — Ready for Git Push & MD Email Share`,
+          title: 'Vercel Subdomain DNS & VPS Hosting',
+          detail: `Subdomain: ${lead.shortSubdomain}.${VERCEL_BASE_DOMAIN} → A Record: ${HOSTINGER_VPS_IP} (TTL 60)`,
           status: lead.gitStatus === 'pushed_and_deployed' ? 'done' : 'active'
         },
         {
           step: 5,
           title: 'Positive Executive Pitch Auto-Share',
           detail: lead.approvedOk
-            ? `Shared live website link to ${lead.email} (${lead.emailSentAt})`
-            : `Positive executive email drafted for ${lead.email} — Click OK to Push, Deploy & Send`,
+            ? `Shared ${lead.deployedLiveUrl} to ${lead.email} (${lead.emailSentAt})`
+            : `Positive email drafted with ${lead.deployedLiveUrl} — Click OK to Deploy & Send`,
           status: lead.approvedOk ? 'done' : 'pending'
         }
       ];
@@ -888,23 +906,27 @@ const server = http.createServer(async (req, res) => {
     const lead = ALL_CATALOG_MAP.get(body.id);
     if (!lead) return sendJson(res, 404, { error: 'Lead not found' });
 
+    if (typeof body.shortSubdomain === 'string' && body.shortSubdomain.trim()) {
+      lead.shortSubdomain = body.shortSubdomain.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+    }
     if (typeof body.deployCodeCommand === 'string' && body.deployCodeCommand.trim()) {
       lead.deployCodeCommand = body.deployCodeCommand.trim();
     }
+
+    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    lead.gitStatus = 'pushed_and_deployed';
+    lead.deployedLiveUrl = `https://${lead.shortSubdomain}.${VERCEL_BASE_DOMAIN}`;
+    lead.approvedOk = true;
+    lead.emailStatus = 'sent';
+    lead.emailSentAt = nowStr;
+    await writeWebsiteAndStageGitRepo(lead);
+
     if (typeof body.customEmailBody === 'string' && body.customEmailBody.trim()) {
       lead.emailPitch = {
         subject: lead.emailPitch ? lead.emailPitch.subject : `New 2026 Website for ${lead.businessName}`,
         body: body.customEmailBody.trim()
       };
     }
-
-    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    lead.gitStatus = 'pushed_and_deployed';
-    lead.deployedLiveUrl = `http://localhost:${PORT}/hosted/${lead.slug}`;
-    lead.approvedOk = true;
-    lead.emailStatus = 'sent';
-    lead.emailSentAt = nowStr;
-    await writeWebsiteAndStageGitRepo(lead);
 
     setTimeout(() => {
       if (lead.emailStatus === 'sent') {

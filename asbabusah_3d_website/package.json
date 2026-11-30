@@ -1,0 +1,9 @@
+{
+  "name": "saree-vimsenterprise",
+  "version": "1.0.0",
+  "description": "A.S. Babu Sah Royal Kanchipuram Bridal Pattu Couture Website (saree.vimsenterprise.com)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

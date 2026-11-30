@@ -3,13 +3,14 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 4500;
+const PORT = process.env.PORT || 4500;
 const DB_PATH = path.join(__dirname, 'database.json');
 // Full uncropped 1400x933 temple frame so the seated bride has maximum top headroom
 const HERO_SOURCE_URL = 'https://cdn.sanity.io/images/dem3a8bv/production/ee235f8dbb6388d24d35f87b6a9e70e1d13a0d02-1400x933.jpg?w=1800&q=95';
 let cachedHeroImageBuffer = null;
 
 const HERO_SCENE_FILES = {
+  '1': path.join(__dirname, 'assets', 'hero_scene1.jpg'),
   '2': path.join(__dirname, 'assets', 'hero_scene2.jpg'),
   '3': path.join(__dirname, 'assets', 'hero_scene3.jpg'),
   '4': path.join(__dirname, 'assets', 'hero_scene4.jpg')

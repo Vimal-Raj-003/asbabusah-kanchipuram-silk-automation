@@ -1,0 +1,20 @@
+{
+  "hostingProvider": "Hostinger KVM 2 VPS (Ubuntu 24.04 LTS)",
+  "vpsHostname": "srv1634305.hstgr.cloud",
+  "vpsIpAddress": "194.164.148.104",
+  "vpsSshAccess": "ssh root@194.164.148.104",
+  "dnsProvider": "Vercel DNS",
+  "vercelAccount": "vimal-raj-003 (VIMS's projects)",
+  "baseDomain": "vimsenterprise.com",
+  "vercelDomainsPageUrl": "https://vercel.com/vimss-projects/~/domains/vimsenterprise.com",
+  "dnsRecordTemplate": {
+    "name": "<short-subdomain>",
+    "type": "A",
+    "value": "194.164.148.104",
+    "ttl": 60
+  },
+  "strictRules": [
+    "Always create only a short subdomain A-record pointing to 194.164.148.104 under vimsenterprise.com",
+    "Never modify or touch any other projects or settings in Vercel or Hostinger"
+  ]
+}

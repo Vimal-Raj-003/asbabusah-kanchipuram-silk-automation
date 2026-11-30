@@ -246,14 +246,16 @@ async function generateWebsiteWithModify(leadId, regenerateTheme = false) {
 
 // Final "OK" Button: Pushes, Hosts, Deploys & Automatically Shares Positive Pitch Email to Client!
 async function confirmDeployAndAutoEmail(leadId) {
+  const subEl = document.getElementById('short-subdomain-input');
   const codeEl = document.getElementById('deploy-code-input');
   const pitchEl = document.getElementById('positive-pitch-textarea');
+  const shortSubdomain = subEl ? subEl.value.trim() : '';
   const deployCodeCommand = codeEl ? codeEl.value.trim() : '';
   const customEmailBody = pitchEl ? pitchEl.value.trim() : '';
 
   const loaderPromise = showLoading(
-    'Pushing to Git, Hosting Live & Sharing to Client Email...',
-    'Executing deployment command, activating hosted URL, and sending positive pitch email to client...',
+    `Deploying to ${shortSubdomain || 'subdomain'}.vimsenterprise.com (194.164.148.104)...`,
+    'Mapping Vercel DNS A-Record to 194.164.148.104 (TTL 60), hosting on VPS & sending client email...',
     650
   );
 
@@ -263,6 +265,7 @@ async function confirmDeployAndAutoEmail(leadId) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         id: leadId,
+        shortSubdomain,
         deployCodeCommand,
         customEmailBody
       })
@@ -470,12 +473,13 @@ function renderWebsiteDevelopPage() {
 
       <!-- RIGHT MAIN STAGE: Generated Website Preview + Modify + Host/Deploy Code + Positive Email + OK Share -->
       <div class="reel-main-stage">
-        <!-- Top Bar: Business Info + Modify/Regenerate + Hosted URL -->
+        <!-- Top Bar: Business Info + Modify/Regenerate + Hosted Subdomain URL -->
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fdfaf7;border:1px solid #eadfd5;padding:10px 13px;border-radius:9px;">
           <div>
             <strong style="font-size:0.88rem;color:#181124;">${escapeHtml(activeLead.businessName)} (${escapeHtml(activeLead.city)})</strong>
             <div style="font-size:0.72rem;color:#5b4d6d;">
-              🌐 Live Hosted URL: <a href="${escapeHtml(activeLead.deployedLiveUrl)}" target="_blank" style="color:#5b21b6;font-weight:800;">${escapeHtml(activeLead.deployedLiveUrl)} ↗</a>
+              🌐 Target Subdomain: <strong style="color:#5b21b6;">${escapeHtml(activeLead.deployedLiveUrl)}</strong>
+              &nbsp;|&nbsp; <a href="${escapeHtml(activeLead.localPreviewUrl || activeLead.previewUrl)}" target="_blank" style="color:#a36336;font-weight:800;">Open Full Tab Preview ↗</a>
             </div>
           </div>
 
@@ -501,10 +505,45 @@ function renderWebsiteDevelopPage() {
           title="Generated 2026 Website Preview"
         ></iframe>
 
-        <!-- Git Push / Deploy Command Box + Positive Client Email & "OK" Auto-Share Button -->
+        <!-- Step 4: Vercel Subdomain DNS (vimsenterprise.com -> 194.164.148.104) + Step 5: Positive Client Email -->
         <div class="deploy-and-email-card">
-          <div>
-            <label class="code-input-label">💻 Step 4 — Git Push, Host &amp; Force Deploy Code / Command (Editable):</label>
+          <div style="background:#160f26;color:#faf7f4;border:1px solid #c88a55;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span style="font-size:0.74rem;font-weight:800;color:#f6e3ce;">
+                🌐 Step 4 — Vercel Subdomain DNS (<code style="color:#d4a373;">vimsenterprise.com</code> ONLY) &amp; Hostinger VPS (<code style="color:#d4a373;">194.164.148.104</code>)
+              </span>
+              <a href="https://vercel.com/vimss-projects/~/domains/vimsenterprise.com" target="_blank" style="font-size:0.69rem;color:#e9d5ff;font-weight:700;text-decoration:underline;">
+                Open Vercel DNS Page (vimsenterprise.com) ↗
+              </a>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1.2fr 0.5fr 1fr 0.4fr;gap:8px;align-items:center;">
+              <div>
+                <div style="font-size:0.64rem;color:#cbbdd8;margin-bottom:2px;">Name (Short Subdomain)</div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <input
+                    type="text"
+                    id="short-subdomain-input"
+                    value="${escapeHtml(activeLead.shortSubdomain || '')}"
+                    style="width:100%;background:#ffffff;color:#181124;border:1px solid #d4a373;border-radius:5px;padding:4px 7px;font-weight:800;font-size:0.73rem;"
+                  />
+                  <span style="font-size:0.68rem;color:#d4a373;font-weight:700;">.vimsenterprise.com</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:0.64rem;color:#cbbdd8;margin-bottom:2px;">Type</div>
+                <div style="background:rgba(255,255,255,0.1);padding:4px 8px;border-radius:5px;font-weight:800;font-size:0.73rem;">A</div>
+              </div>
+              <div>
+                <div style="font-size:0.64rem;color:#cbbdd8;margin-bottom:2px;">Value (Hostinger VPS IP)</div>
+                <div style="background:rgba(255,255,255,0.1);padding:4px 8px;border-radius:5px;font-family:monospace;font-weight:800;font-size:0.73rem;color:#f6e3ce;">194.164.148.104</div>
+              </div>
+              <div>
+                <div style="font-size:0.64rem;color:#cbbdd8;margin-bottom:2px;">TTL</div>
+                <div style="background:rgba(255,255,255,0.1);padding:4px 8px;border-radius:5px;font-weight:800;font-size:0.73rem;">60</div>
+              </div>
+            </div>
+
             <input
               type="text"
               id="deploy-code-input"
