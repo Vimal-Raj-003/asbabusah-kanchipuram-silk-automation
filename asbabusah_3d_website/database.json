@@ -1,0 +1,64 @@
+{
+  "brand": {
+    "name": "A.S. BABU SAH",
+    "legalName": "Babu Sarees Private Limited",
+    "established": 1974,
+    "generations": "Four Generations",
+    "address": "No. 40/A, Nadu Street, Quite Opp to Taluk Office Police Station, Sheikpet, Kanchipuram - 631501",
+    "phones": [
+      "044-27222058",
+      "044-27224946",
+      "044-47201515"
+    ],
+    "mobile": "+91 94432 56039",
+    "whatsapp": "+91 95666 44426",
+    "email": "asbabusahsilks@yahoo.co.in",
+    "timings": "Mon – Sat: 9:00 AM – 8:00 PM | Sun: 5:00 PM Closing Time",
+    "managingDirectors": [
+      "Thiru A.B. Subramani Sah",
+      "Thiru A.B. Ganuba Sah"
+    ],
+    "directors": [
+      "Thiru A.S. Babu Sah",
+      "Thiru A.S. Surendar Sah",
+      "Thiru A.G. Padmanaba Sah",
+      "Thiru A.G. Balaji Sah",
+      "Thiru A.G. Vijay Sah"
+    ]
+  },
+  "orders": [],
+  "bookings": [],
+  "enquiries": [],
+  "reviews": [
+    {
+      "id": 1,
+      "name": "Smt. Meenakshi Sundaram",
+      "city": "Chennai",
+      "rating": 5,
+      "saree": "Royal Kanchipuram Korvai Bridal Pattu",
+      "comment": "We purchased 12 wedding silk sarees from A.S. Babu Sah Nadu Street showroom. Their 1 lakh colour dyeing range and pure gold jari quality is unmatched in Kanchipuram!",
+      "verified": true,
+      "date": "2026-11-15"
+    },
+    {
+      "id": 2,
+      "name": "Dr. Kavitha Raghavan",
+      "city": "Coimbatore",
+      "rating": 5,
+      "saree": "Grand Muhurtham Pure Zari Soft Silk",
+      "comment": "Selected my bridal trousseau via their WhatsApp Live Video Call service. The drape, lustrous zari, and factory-direct pricing saved us over 30% compared to city showrooms.",
+      "verified": true,
+      "date": "2026-11-20"
+    },
+    {
+      "id": 3,
+      "name": "Sri Karthikeyan & Family",
+      "city": "Madurai",
+      "rating": 5,
+      "saree": "Royal Gold Jari Checks Dhoti & Shawl Set",
+      "comment": "Four generations of trust! Every marriage in our family starts with a visit to A.S. Babu Sah opposite Taluk Office Police Station.",
+      "verified": true,
+      "date": "2026-11-24"
+    }
+  ]
+}

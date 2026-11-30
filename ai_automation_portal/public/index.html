@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIMS AI — Website Automation Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261130_reelflow1" />
+</head>
+<body data-theme="velvet">
+  <!-- Top Animated Loading Bar -->
+  <div id="top-loader-bar" class="top-loader-bar hidden">
+    <div class="top-loader-fill"></div>
+  </div>
+
+  <!-- Live Loading / Step Generation Modal Overlay -->
+  <div id="loading-modal" class="loading-modal hidden">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <div class="loading-text-wrap">
+        <div id="loading-title" class="loading-title">Generating 2026 Website...</div>
+        <div id="loading-sub" class="loading-sub">Analyzing business, matching logo color &amp; hosting live preview...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right Toast -->
+  <div id="mail-toast" class="mail-toast hidden">
+    <span class="toast-icon">🚀</span>
+    <span id="mail-toast-text">Website Hosted, Deployed &amp; Shared to Client Email!</span>
+  </div>
+
+  <div class="app-layout">
+    <!-- Rich Luxury Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">V</div>
+        <div class="brand-text">
+          <div class="brand-name">VIMS AI</div>
+          <div id="sidebar-active-sub" class="brand-sub">ChatGPT • Automation</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button id="nav-automation" class="nav-item active" onclick="switchTab('automation')">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">AI Automation</span>
+        </button>
+
+        <button id="nav-website-develop" class="nav-item" onclick="switchTab('website-develop')">
+          <span class="nav-icon">🛠️</span>
+          <span class="nav-label">Website Develop</span>
+        </button>
+
+        <button id="nav-email-outcome" class="nav-item" onclick="switchTab('email-outcome')">
+          <span class="nav-icon">✉️</span>
+          <span class="nav-label">Email Outcome</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main-area">
+
+      <!-- =========================================================
+           PAGE 1: AI AUTOMATION (Analyze -> Tamil Nadu / US -> Infinite Scroll)
+           ========================================================= -->
+      <section id="page-automation" class="page-view">
+        <!-- Single Top Line: Title + AI Subscription Selector + Theme Selector + Analyze Button -->
+        <header class="single-line-header">
+          <div class="title-and-sub-box">
+            <h1 class="single-line-title">AI Automation — Daily Tamil Nadu &amp; US Client Discovery</h1>
+
+            <!-- Small Subscription Dropdown Box -->
+            <div class="sub-selector-wrap">
+              <button
+                type="button"
+                id="sub-dropdown-btn"
+                class="sub-dropdown-btn"
+                onclick="toggleSubDropdown(event)"
+                title="Switch Active AI Subscription (ChatGPT / Claude / Antigravity)"
+              >
+                <span class="sub-dot"></span>
+                <span id="current-sub-label">ChatGPT</span>
+                <span class="sub-caret">▾</span>
+              </button>
+
+              <div id="sub-dropdown-menu" class="sub-dropdown-menu hidden">
+                <button type="button" class="sub-option active" id="sub-opt-chatgpt" onclick="selectSubscription('chatgpt', event)">
+                  <span class="sub-opt-title">ChatGPT</span>
+                  <span class="sub-opt-desc">OpenAI Subscription</span>
+                </button>
+                <button type="button" class="sub-option" id="sub-opt-claude" onclick="selectSubscription('claude', event)">
+                  <span class="sub-opt-title">Claude</span>
+                  <span class="sub-opt-desc">Anthropic Subscription</span>
+                </button>
+                <button type="button" class="sub-option" id="sub-opt-antigravity" onclick="selectSubscription('antigravity', event)">
+                  <span class="sub-opt-title">Antigravity</span>
+                  <span class="sub-opt-desc">Google Gemini Subscription</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Small Color Theme Selector -->
+            <div class="theme-pills" title="Select Your Preferred Rich Color Theme">
+              <button type="button" class="theme-dot dot-velvet active" onclick="setPortalTheme('velvet')" title="Royal Velvet &amp; Champagne Gold"></button>
+              <button type="button" class="theme-dot dot-rosewood" onclick="setPortalTheme('rosewood')" title="Rosewood Wine &amp; Warm Silk"></button>
+              <button type="button" class="theme-dot dot-obsidian" onclick="setPortalTheme('obsidian')" title="Obsidian Carbon &amp; Platinum"></button>
+            </div>
+          </div>
+
+          <!-- Top Right: "Analyze" button -> reveals "Tamil Nadu" & "United States" -->
+          <div class="region-tabs">
+            <button id="btn-analyze-main" class="analyze-btn" onclick="handleAnalyzeClick()">
+              Analyze
+            </button>
+            <div id="analyze-region-choices" class="analyze-region-choices hidden">
+              <button id="filter-TN" class="region-btn" onclick="selectAnalyzeRegion('TN')">
+                Tamil Nadu
+              </button>
+              <button id="filter-US" class="region-btn" onclick="selectAnalyzeRegion('US')">
+                United States
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Clean Workspace -->
+        <div id="ag-workspace" class="ag-workspace">
+          <!-- Region Picker shown when user clicks "Analyze" -->
+          <div id="analyze-prompt-box" class="analyze-prompt-box hidden">
+            <div class="analyze-prompt-title">Select a region to analyze all established businesses (High Traffic &amp; Long Running, separated by Website Status):</div>
+            <div class="analyze-prompt-actions">
+              <button type="button" class="prompt-region-btn" onclick="selectAnalyzeRegion('TN')">
+                Tamil Nadu (All Businesses)
+              </button>
+              <button type="button" class="prompt-region-btn" onclick="selectAnalyzeRegion('US')">
+                United States (All Businesses)
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat Stream -->
+          <div id="chat-stream" class="chat-stream"></div>
+
+          <!-- Summary Bar & 3 Clean Website-Status Separation Tabs (No Small Category Clutter) -->
+          <div id="analyzed-summary-bar" class="analyzed-summary-bar hidden"></div>
+          <div id="website-status-tabs" class="shop-category-bar hidden">
+            <button type="button" class="cat-chip active" data-status="ALL" onclick="filterByWebsiteStatus('ALL')">
+              All Businesses (<span id="count-status-all">0</span>)
+            </button>
+            <button type="button" class="cat-chip" data-status="OLD_WEBSITE" onclick="filterByWebsiteStatus('OLD_WEBSITE')">
+              Outdated / Poor Website (<span id="count-status-old">0</span>)
+            </button>
+            <button type="button" class="cat-chip" data-status="NO_WEBSITE" onclick="filterByWebsiteStatus('NO_WEBSITE')">
+              No Website Yet (<span id="count-status-none">0</span>)
+            </button>
+          </div>
+
+          <!-- Stable Business List (Never auto-jumps while reading; scroll down to load more) -->
+          <div id="discovered-leads-grid" class="discovered-leads-grid"></div>
+
+          <!-- Infinite Scroll Footer -->
+          <div id="infinite-scroll-footer" class="infinite-scroll-footer hidden">
+            <span id="scroll-status-text">↓ Scroll down to automatically load more businesses...</span>
+            <button type="button" class="scan-more-btn" onclick="loadMoreOnScroll(true)">+ Load More Below</button>
+          </div>
+        </div>
+
+        <!-- Bottom-Center Search / Voice Bar -->
+        <div class="ag-bottom-bar-wrap">
+          <div class="ag-search-bar" onclick="focusSearchInput(event)">
+            <button
+              type="button"
+              id="voice-mic-btn"
+              class="ag-mic-btn"
+              onclick="toggleVoiceInput(event)"
+              title="Voice Input (Types into box first — press Enter to send)"
+            >
+              🎙️
+            </button>
+            <button
+              type="button"
+              id="voice-lang-btn"
+              class="ag-lang-btn"
+              onclick="toggleVoiceLanguage(event)"
+              title="Switch Voice Language (Tamil / English)"
+            >
+              தமிழ்
+            </button>
+            <input
+              type="text"
+              id="ag-chat-input"
+              class="ag-input"
+              placeholder="Ask ChatGPT to analyze any business, city, or custom website requirement..."
+              autocomplete="off"
+              autofocus
+            />
+            <button
+              type="button"
+              id="ag-send-btn"
+              class="ag-send-btn"
+              onclick="sendChatMessage(event)"
+              title="Send Message (Enter)"
+            >
+              ↑
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 2: WEBSITE DEVELOP (Reel-Style Side Step Pipeline + Hosted Preview + OK Share)
+           ========================================================= -->
+      <section id="page-website-develop" class="page-view hidden">
+        <header class="single-line-header">
+          <h1 class="single-line-title">Website Develop — Live Step-by-Step Generation, Hosting &amp; Client Share</h1>
+        </header>
+
+        <div class="simple-stats-row">
+          <div class="simple-stat-box">
+            <span class="stat-label">Websites Generated</span>
+            <strong id="dev-stat-websites" class="stat-number">0</strong>
+          </div>
+          <div class="simple-stat-box">
+            <span class="stat-label">Businesses Analyzed</span>
+            <strong id="dev-stat-businesses" class="stat-number">0</strong>
+          </div>
+          <div class="simple-stat-box">
+            <span class="stat-label">Hosted, Deployed &amp; Shared (OK)</span>
+            <strong id="dev-stat-emailed" class="stat-number">0</strong>
+          </div>
+        </div>
+
+        <div id="develop-review-area" class="simple-panel">
+          <p class="empty-msg">No websites generated yet. Click "Generate Website" on any business in AI Automation to see the live generation steps and preview.</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 3: EMAIL OUTCOME
+           ========================================================= -->
+      <section id="page-email-outcome" class="page-view hidden">
+        <header class="single-line-header">
+          <h1 class="single-line-title">Email Outcome</h1>
+        </header>
+
+        <div class="simple-stats-row">
+          <div class="simple-stat-box">
+            <span class="stat-label">Emails Sent</span>
+            <strong id="out-stat-sent" class="stat-number">0</strong>
+          </div>
+          <div class="simple-stat-box">
+            <span class="stat-label">Clients Viewed</span>
+            <strong id="out-stat-viewed" class="stat-number">0</strong>
+          </div>
+          <div class="simple-stat-box">
+            <span class="stat-label">Clients Replied</span>
+            <strong id="out-stat-replied" class="stat-number">0</strong>
+          </div>
+        </div>
+
+        <div class="simple-panel">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Business &amp; Hosted Website Link</th>
+                <th>Email &amp; Phone</th>
+                <th>Sent</th>
+                <th>Viewed</th>
+                <th>Replied</th>
+              </tr>
+            </thead>
+            <tbody id="outcome-table-body">
+              <tr>
+                <td colspan="5" class="empty-cell">No emails sent yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js?v=20261130_highticket1"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "vims-ai-automation-portal",
+  "version": "2.0.0",
+  "description": "24/7 VIMS AI Automation Portal with ChatGPT, Claude & Antigravity",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

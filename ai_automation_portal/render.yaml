@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: vims-ai-automation-portal
+    env: node
+    plan: free
+    buildCommand: echo "No external build deps needed"
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
